@@ -1,0 +1,142 @@
+{
+  "0256106e": {
+    "category": "accessories",
+    "name": "Minimal Laptop Sleeve",
+    "price": 36.0,
+    "scraped_at": "2026-04-27T16:33:12.349839+00:00",
+    "source": "carry.example"
+  },
+  "28c44a4b": {
+    "category": "clothing",
+    "name": "Packable Down Vest",
+    "price": 88.0,
+    "scraped_at": "2026-04-27T16:33:12.349826+00:00",
+    "source": "style.example"
+  },
+  "397d2a41": {
+    "category": "clothing",
+    "name": "Office Stretch Chino",
+    "price": 54.0,
+    "scraped_at": "2026-04-27T16:33:12.349824+00:00",
+    "source": "style.example"
+  },
+  "74440f38": {
+    "category": "accessories",
+    "name": "Black Sport Watch",
+    "price": 115.0,
+    "scraped_at": "2026-04-27T16:33:12.349840+00:00",
+    "source": "watch.example"
+  },
+  "78738f25": {
+    "category": "electronics",
+    "name": "Noise Cancel Pods",
+    "price": 179.0,
+    "scraped_at": "2026-04-27T16:33:12.349830+00:00",
+    "source": "tech.example"
+  },
+  "871cb692": {
+    "category": "footwear",
+    "name": "Road Runner Mesh Shoe",
+    "price": 79.99,
+    "scraped_at": "2026-04-27T16:33:12.349804+00:00",
+    "source": "shoe.example"
+  },
+  "8de2a759": {
+    "category": "outdoor_gear",
+    "name": "Trail Daypack 22L",
+    "price": 74.0,
+    "scraped_at": "2026-04-27T16:33:12.349833+00:00",
+    "source": "trail.example"
+  },
+  "9d9a2669": {
+    "category": "electronics",
+    "name": "Fast Charge Power Bank",
+    "price": 39.99,
+    "scraped_at": "2026-04-27T16:33:12.349831+00:00",
+    "source": "gadget.example"
+  },
+  "a0280b50": {
+    "category": "electronics",
+    "name": "Refurbished Tablet",
+    "price": 219.0,
+    "scraped_at": "2026-04-27T16:33:12.349832+00:00",
+    "source": "gadget.example"
+  },
+  "a3ef3991": {
+    "category": "outdoor_gear",
+    "name": "Two Person Tent",
+    "price": 199.0,
+    "scraped_at": "2026-04-27T16:33:12.349835+00:00",
+    "source": "trail.example"
+  },
+  "a4a99b54": {
+    "category": "footwear",
+    "name": "Gym Flex Trainer",
+    "price": 69.0,
+    "scraped_at": "2026-04-27T16:33:12.349820+00:00",
+    "source": "fit.example"
+  },
+  "b50a26e5": {
+    "category": "electronics",
+    "name": "Laptop Pro 14",
+    "price": 1299.99,
+    "scraped_at": "2026-04-27T16:33:12.349827+00:00",
+    "source": "tech.example"
+  },
+  "b82305a9": {
+    "category": "clothing",
+    "name": "Thermal Base Layer",
+    "price": 42.0,
+    "scraped_at": "2026-04-27T16:33:12.349825+00:00",
+    "source": "outer.example"
+  },
+  "d11b8c0d": {
+    "category": "outdoor_gear",
+    "name": "Insulated Trek Bottle",
+    "price": 31.0,
+    "scraped_at": "2026-04-27T16:33:12.349837+00:00",
+    "source": "camp.example"
+  },
+  "daff1a2f": {
+    "category": "accessories",
+    "name": "Lightweight Tote Bag",
+    "price": 44.0,
+    "scraped_at": "2026-04-27T16:33:12.349841+00:00",
+    "source": "carry.example"
+  },
+  "db65ff96": {
+    "category": "clothing",
+    "name": "Rain Shell Jacket",
+    "price": 149.0,
+    "scraped_at": "2026-04-27T16:33:12.349822+00:00",
+    "source": "outer.example"
+  },
+  "e153b384": {
+    "category": "outdoor_gear",
+    "name": "Compact Camp Stove",
+    "price": 58.0,
+    "scraped_at": "2026-04-27T16:33:12.349836+00:00",
+    "source": "camp.example"
+  },
+  "ee052359": {
+    "category": "footwear",
+    "name": "City Runner Wide",
+    "price": 89.5,
+    "scraped_at": "2026-04-27T16:33:12.349821+00:00",
+    "source": "fit.example"
+  },
+  "f44d1abe": {
+    "category": "accessories",
+    "name": "Slim Travel Wallet",
+    "price": 28.0,
+    "scraped_at": "2026-04-27T16:33:12.349838+00:00",
+    "source": "carry.example"
+  },
+  "f85a8fdc": {
+    "category": "footwear",
+    "name": "Trail Guard Hiking Boot",
+    "price": 129.0,
+    "scraped_at": "2026-04-27T16:33:12.349818+00:00",
+    "source": "shoe.example"
+  }
+}

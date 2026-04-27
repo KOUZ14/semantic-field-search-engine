@@ -1,0 +1,48 @@
+[
+  {
+    "attributes": [
+      "running"
+    ],
+    "category": "footwear",
+    "id": "96a4f12a",
+    "image_url": "https://m.media-amazon.com/images/I/71sC1+d3G8L._AC_SR768,1024_.jpg",
+    "in_stock": true,
+    "name": "White Ryka Devotion Swift Running Sneaker",
+    "price": 103.99,
+    "rating": 3.0,
+    "review_count": null,
+    "scraped_at": "2026-04-27T16:38:01.048015+00:00",
+    "source": "www.zappos.com",
+    "url": "https://www.zappos.com/p/ryka-devotion-swift-running-sneaker-brilliant-white/product/10049407/color/245956"
+  },
+  {
+    "attributes": [],
+    "category": "footwear",
+    "id": "51ed1d57",
+    "image_url": "https://m.media-amazon.com/images/I/71GuPlpdHPL._AC_SR768,1024_.jpg",
+    "in_stock": true,
+    "name": "Blue Nike Cosmic Runner Swoosh (Little Kid)",
+    "price": 52.0,
+    "rating": null,
+    "review_count": null,
+    "scraped_at": "2026-04-27T16:38:06.742453+00:00",
+    "source": "www.zappos.com",
+    "url": "https://www.zappos.com/p/nike-kids-cosmic-runner-swoosh-little-kid-blue-crystal-picante-red-midnight-navy/product/10043283/color/1128342"
+  },
+  {
+    "attributes": [
+      "waterproof"
+    ],
+    "category": "footwear",
+    "id": "46a00ef8",
+    "image_url": "https://m.media-amazon.com/images/I/6164s+FF2KL._AC_SR768,1024_.jpg",
+    "in_stock": true,
+    "name": "Black reima Waterproof Low Cut Rain Boots - Ankles (Toddler/Little Kid/Big Kid)",
+    "price": 45.0,
+    "rating": null,
+    "review_count": null,
+    "scraped_at": "2026-04-27T16:38:10.581060+00:00",
+    "source": "www.zappos.com",
+    "url": "https://www.zappos.com/p/reima-waterproof-low-cut-rain-boots-ankles-toddler-little-kid-big-kid-black/product/9740689/color/3"
+  }
+]

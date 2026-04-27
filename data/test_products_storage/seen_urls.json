@@ -1,0 +1,22 @@
+{
+  "https://camp.example/product/15": "2026-04-27T16:33:12.349836+00:00",
+  "https://camp.example/product/16": "2026-04-27T16:33:12.349837+00:00",
+  "https://carry.example/product/17": "2026-04-27T16:33:12.349838+00:00",
+  "https://carry.example/product/18": "2026-04-27T16:33:12.349839+00:00",
+  "https://carry.example/product/20": "2026-04-27T16:33:12.349841+00:00",
+  "https://fit.example/product/3": "2026-04-27T16:33:12.349820+00:00",
+  "https://fit.example/product/4": "2026-04-27T16:33:12.349821+00:00",
+  "https://gadget.example/product/11": "2026-04-27T16:33:12.349831+00:00",
+  "https://gadget.example/product/12": "2026-04-27T16:33:12.349832+00:00",
+  "https://outer.example/product/5": "2026-04-27T16:33:12.349822+00:00",
+  "https://outer.example/product/7": "2026-04-27T16:33:12.349825+00:00",
+  "https://shoe.example/product/1": "2026-04-27T16:33:12.349804+00:00",
+  "https://shoe.example/product/2": "2026-04-26T10:33:12.385460+00:00",
+  "https://style.example/product/6": "2026-04-27T16:33:12.349824+00:00",
+  "https://style.example/product/8": "2026-04-27T16:33:12.349826+00:00",
+  "https://tech.example/product/10": "2026-04-27T16:33:12.349830+00:00",
+  "https://tech.example/product/9": "2026-04-27T16:33:12.349827+00:00",
+  "https://trail.example/product/13": "2026-04-27T16:33:12.349833+00:00",
+  "https://trail.example/product/14": "2026-04-27T16:33:12.349835+00:00",
+  "https://watch.example/product/19": "2026-04-27T16:33:12.349840+00:00"
+}

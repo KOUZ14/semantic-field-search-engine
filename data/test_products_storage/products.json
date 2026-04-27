@@ -1,0 +1,310 @@
+[
+  {
+    "attributes": [
+      "running",
+      "breathable",
+      "lightweight"
+    ],
+    "category": "footwear",
+    "id": "871cb692",
+    "name": "Road Runner Mesh Shoe",
+    "price": 79.99,
+    "rating": 4.7,
+    "review_count": 312,
+    "scraped_at": "2026-04-27T16:33:12.349804+00:00",
+    "source": "shoe.example",
+    "url": "https://shoe.example/product/1"
+  },
+  {
+    "attributes": [
+      "hiking",
+      "waterproof",
+      "leather"
+    ],
+    "category": "footwear",
+    "id": "f85a8fdc",
+    "name": "Trail Guard Hiking Boot",
+    "price": 129.0,
+    "rating": 4.4,
+    "review_count": 98,
+    "scraped_at": "2026-04-27T16:33:12.349818+00:00",
+    "source": "shoe.example",
+    "url": "https://shoe.example/product/2"
+  },
+  {
+    "attributes": [
+      "gym",
+      "cushioned",
+      "synthetic"
+    ],
+    "category": "footwear",
+    "id": "a4a99b54",
+    "name": "Gym Flex Trainer",
+    "price": 69.0,
+    "rating": 4.1,
+    "review_count": 45,
+    "scraped_at": "2026-04-27T16:33:12.349820+00:00",
+    "source": "fit.example",
+    "url": "https://fit.example/product/3"
+  },
+  {
+    "attributes": [
+      "running",
+      "wide",
+      "foam"
+    ],
+    "category": "footwear",
+    "id": "ee052359",
+    "name": "City Runner Wide",
+    "price": 89.5,
+    "rating": 4.8,
+    "review_count": 184,
+    "scraped_at": "2026-04-27T16:33:12.349821+00:00",
+    "source": "fit.example",
+    "url": "https://fit.example/product/4"
+  },
+  {
+    "attributes": [
+      "waterproof",
+      "lightweight",
+      "breathable"
+    ],
+    "category": "clothing",
+    "id": "db65ff96",
+    "name": "Rain Shell Jacket",
+    "price": 149.0,
+    "rating": 4.6,
+    "review_count": 221,
+    "scraped_at": "2026-04-27T16:33:12.349822+00:00",
+    "source": "outer.example",
+    "url": "https://outer.example/product/5"
+  },
+  {
+    "attributes": [
+      "stretchy",
+      "office casual"
+    ],
+    "category": "clothing",
+    "id": "397d2a41",
+    "name": "Office Stretch Chino",
+    "price": 54.0,
+    "rating": 4.2,
+    "review_count": 76,
+    "scraped_at": "2026-04-27T16:33:12.349824+00:00",
+    "source": "style.example",
+    "url": "https://style.example/product/6"
+  },
+  {
+    "attributes": [
+      "warm",
+      "breathable"
+    ],
+    "category": "clothing",
+    "id": "b82305a9",
+    "name": "Thermal Base Layer",
+    "price": 42.0,
+    "rating": 4.5,
+    "review_count": 134,
+    "scraped_at": "2026-04-27T16:33:12.349825+00:00",
+    "source": "outer.example",
+    "url": "https://outer.example/product/7"
+  },
+  {
+    "attributes": [
+      "warm",
+      "compact",
+      "lightweight"
+    ],
+    "category": "clothing",
+    "id": "28c44a4b",
+    "name": "Packable Down Vest",
+    "price": 88.0,
+    "rating": 4.3,
+    "review_count": 59,
+    "scraped_at": "2026-04-27T16:33:12.349826+00:00",
+    "source": "style.example",
+    "url": "https://style.example/product/8"
+  },
+  {
+    "attributes": [
+      "lightweight",
+      "backlit",
+      "good camera"
+    ],
+    "category": "electronics",
+    "id": "b50a26e5",
+    "name": "Laptop Pro 14",
+    "price": 1299.99,
+    "rating": 4.7,
+    "review_count": 405,
+    "scraped_at": "2026-04-27T16:33:12.349827+00:00",
+    "source": "tech.example",
+    "url": "https://tech.example/product/9"
+  },
+  {
+    "attributes": [
+      "noise canceling",
+      "usb c"
+    ],
+    "category": "electronics",
+    "id": "78738f25",
+    "name": "Noise Cancel Pods",
+    "price": 179.0,
+    "rating": 4.4,
+    "review_count": 988,
+    "scraped_at": "2026-04-27T16:33:12.349830+00:00",
+    "source": "tech.example",
+    "url": "https://tech.example/product/10"
+  },
+  {
+    "attributes": [
+      "fast charging",
+      "small"
+    ],
+    "category": "electronics",
+    "id": "9d9a2669",
+    "name": "Fast Charge Power Bank",
+    "price": 39.99,
+    "rating": 4.6,
+    "review_count": 330,
+    "scraped_at": "2026-04-27T16:33:12.349831+00:00",
+    "source": "gadget.example",
+    "url": "https://gadget.example/product/11"
+  },
+  {
+    "attributes": [
+      "refurbished",
+      "long battery"
+    ],
+    "category": "electronics",
+    "id": "a0280b50",
+    "name": "Refurbished Tablet",
+    "price": 219.0,
+    "rating": 4.0,
+    "review_count": 64,
+    "scraped_at": "2026-04-27T16:33:12.349832+00:00",
+    "source": "gadget.example",
+    "url": "https://gadget.example/product/12"
+  },
+  {
+    "attributes": [
+      "lightweight",
+      "water resistant"
+    ],
+    "category": "outdoor_gear",
+    "id": "8de2a759",
+    "name": "Trail Daypack 22L",
+    "price": 74.0,
+    "rating": 4.8,
+    "review_count": 147,
+    "scraped_at": "2026-04-27T16:33:12.349833+00:00",
+    "source": "trail.example",
+    "url": "https://trail.example/product/13"
+  },
+  {
+    "attributes": [
+      "two person",
+      "easy setup",
+      "waterproof"
+    ],
+    "category": "outdoor_gear",
+    "id": "a3ef3991",
+    "name": "Two Person Tent",
+    "price": 199.0,
+    "rating": 4.5,
+    "review_count": 83,
+    "scraped_at": "2026-04-27T16:33:12.349835+00:00",
+    "source": "trail.example",
+    "url": "https://trail.example/product/14"
+  },
+  {
+    "attributes": [
+      "compact",
+      "rechargeable"
+    ],
+    "category": "outdoor_gear",
+    "id": "e153b384",
+    "name": "Compact Camp Stove",
+    "price": 58.0,
+    "rating": 4.2,
+    "review_count": 122,
+    "scraped_at": "2026-04-27T16:33:12.349836+00:00",
+    "source": "camp.example",
+    "url": "https://camp.example/product/15"
+  },
+  {
+    "attributes": [
+      "durable",
+      "lightweight"
+    ],
+    "category": "outdoor_gear",
+    "id": "d11b8c0d",
+    "name": "Insulated Trek Bottle",
+    "price": 31.0,
+    "rating": 4.9,
+    "review_count": 711,
+    "scraped_at": "2026-04-27T16:33:12.349837+00:00",
+    "source": "camp.example",
+    "url": "https://camp.example/product/16"
+  },
+  {
+    "attributes": [
+      "slim",
+      "anti theft"
+    ],
+    "category": "accessories",
+    "id": "f44d1abe",
+    "name": "Slim Travel Wallet",
+    "price": 28.0,
+    "rating": 4.4,
+    "review_count": 201,
+    "scraped_at": "2026-04-27T16:33:12.349838+00:00",
+    "source": "carry.example",
+    "url": "https://carry.example/product/17"
+  },
+  {
+    "attributes": [
+      "minimal",
+      "water resistant"
+    ],
+    "category": "accessories",
+    "id": "0256106e",
+    "name": "Minimal Laptop Sleeve",
+    "price": 36.0,
+    "rating": 4.3,
+    "review_count": 89,
+    "scraped_at": "2026-04-27T16:33:12.349839+00:00",
+    "source": "carry.example",
+    "url": "https://carry.example/product/18"
+  },
+  {
+    "attributes": [
+      "black",
+      "durable"
+    ],
+    "category": "accessories",
+    "id": "74440f38",
+    "name": "Black Sport Watch",
+    "price": 115.0,
+    "rating": 4.1,
+    "review_count": 53,
+    "scraped_at": "2026-04-27T16:33:12.349840+00:00",
+    "source": "watch.example",
+    "url": "https://watch.example/product/19"
+  },
+  {
+    "attributes": [
+      "lightweight",
+      "small"
+    ],
+    "category": "accessories",
+    "id": "daff1a2f",
+    "name": "Lightweight Tote Bag",
+    "price": 44.0,
+    "rating": 4.6,
+    "review_count": 166,
+    "scraped_at": "2026-04-27T16:33:12.349841+00:00",
+    "source": "carry.example",
+    "url": "https://carry.example/product/20"
+  }
+]
