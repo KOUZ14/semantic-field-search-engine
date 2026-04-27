@@ -1,0 +1,75 @@
+Evaluation After Head Rewrite
+=============================
+
+Weights: /home/kousik/semantic-field-search-engine/data/best_weights.json
+Best epoch: 51
+Best validation loss: 1.1247293969813552
+Weights shape check:
+  W1: expected (64, 32), loaded (64, 32) [OK]
+  W2: expected (32, 64), loaded (32, 64) [OK]
+  W_category: expected (64, 10), loaded (64, 10) [OK]
+  W_negation: expected (64, 144), loaded (64, 144) [OK]
+  W_price: expected (64, 1), loaded (64, 1) [OK]
+  W_quality: expected (64, 118), loaded (64, 118) [OK]
+  Wk: expected (64, 64), loaded (64, 64) [OK]
+  Wq: expected (64, 64), loaded (64, 64) [OK]
+  Wv: expected (64, 64), loaded (64, 64) [OK]
+  b1: expected (32,), loaded (32,) [OK]
+  b2: expected (64,), loaded (64,) [OK]
+  b_category: expected (10,), loaded (10,) [OK]
+  b_negation: expected (144,), loaded (144,) [OK]
+  b_price: expected (1,), loaded (1,) [OK]
+  b_quality: expected (118,), loaded (118,) [OK]
+  embedding_matrix: expected (2066, 64), loaded (2066, 64) [OK]
+Comparison
+----------
+Metric                        Before    After
+---------------------------------------------
+Category (benchmark)           50.0%    82.0%
+Category (validation)          81.0%    90.0%
+Constraints (bench)            82.0%    92.5%
+Constraints (valid)            79.5%    96.9%
+Negation recall (bench)        66.0%    89.5%
+Negation FPR (bench)           31.8%     0.0%
+Negation recall (valid)        52.0%    85.7%
+Negation FPR (valid)           31.4%     0.0%
+Intent match (bench)           65.2%    89.2%
+Intent match (valid)           73.2%    92.4%
+
+Quality signals/query (bench): 0.92
+Quality signals/query (valid): 1.16
+
+Negation Diagnostics
+--------------------
+'best running shoe under $80' -> []
+'waterproof jacket without down' -> ['down']
+'laptop no subscription' -> ['subscription']
+'comfortable chair' -> []
+'cheap headphones not bose' -> ['bose']
+
+Quality Diagnostics
+-------------------
+'best running shoe under $80' -> ['best']
+'cheap laptop' -> ['cheap']
+'something warm' -> []
+'durable waterproof hiking boot' -> ['durable', 'waterproof']
+'comfortable lightweight jacket' -> ['comfortable', 'lightweight']
+
+Target Check
+------------
+All rewrite targets were met.
+
+Threshold Table
+---------------
+Retained for comparability only; deterministic negation ignores this threshold.
+Reference threshold: 0.30 (recall - false_positive_rate = 0.857)
+threshold  recall  false_positive_rate  recall_minus_fpr
+0.30        85.7%                 0.0%  0.857
+0.35        85.7%                 0.0%  0.857
+0.40        85.7%                 0.0%  0.857
+0.45        85.7%                 0.0%  0.857
+0.50        85.7%                 0.0%  0.857
+0.55        85.7%                 0.0%  0.857
+0.60        85.7%                 0.0%  0.857
+0.65        85.7%                 0.0%  0.857
+0.70        85.7%                 0.0%  0.857

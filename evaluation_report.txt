@@ -1,0 +1,138 @@
+Query Understanding Evaluation Report
+==========================================
+
+Evaluation cases: 50
+Model under test: tokenizer -> random embeddings -> attention encoder -> output heads
+Dependency policy: standard-library Python only; no external metrics libraries
+
+Metric Summary
+--------------
+Category accuracy: 14.0%
+Constraint extraction accuracy: 95.0%
+Negation recall: 98.0%
+Overall intent match score: 63.4%
+
+Correct Output Specification
+----------------------------
+01. best running shoe under $80 -> category=footwear; product_type=running shoe; price_min=None; price_max=80.0; quality=best; negations=none
+02. cheap laptop that actually lasts -> category=electronics; product_type=laptop; price_min=None; price_max=None; quality=long_lasting; negations=none
+03. comfortable office chair under $150 -> category=other; product_type=office chair; price_min=None; price_max=150.0; quality=comfortable; negations=none
+04. wireless earbuds around $50 -> category=electronics; product_type=earbuds; price_min=50.0; price_max=50.0; quality=none; negations=none
+05. durable backpack for college -> category=accessories; product_type=backpack; price_min=None; price_max=None; quality=durable; negations=none
+06. waterproof phone case for iphone -> category=accessories; product_type=phone case; price_min=None; price_max=None; quality=none; negations=none
+07. warm winter jacket under $100 -> category=clothing; product_type=jacket; price_min=None; price_max=100.0; quality=warm; negations=none
+08. lightweight travel stroller -> category=other; product_type=stroller; price_min=None; price_max=None; quality=lightweight; negations=none
+09. quiet mechanical keyboard -> category=electronics; product_type=keyboard; price_min=None; price_max=None; quality=quiet; negations=none
+10. fast phone charger -> category=electronics; product_type=phone charger; price_min=None; price_max=None; quality=fast; negations=none
+11. something cozy for winter -> category=clothing; product_type=winter clothing; price_min=None; price_max=None; quality=warm, comfortable; negations=none
+12. gift for someone who has everything -> category=other; product_type=gift; price_min=None; price_max=None; quality=none; negations=none
+13. thing to help me sleep better -> category=other; product_type=sleep aid; price_min=None; price_max=None; quality=none; negations=none
+14. outfit for a rainy commute -> category=clothing; product_type=rain clothing; price_min=None; price_max=None; quality=none; negations=none
+15. easy dinner gadget for small kitchen -> category=other; product_type=kitchen gadget; price_min=None; price_max=None; quality=none; negations=none
+16. headphones without noise cancellation -> category=electronics; product_type=headphones; price_min=None; price_max=None; quality=none; negations=noise cancellation
+17. running shoes not too bulky -> category=footwear; product_type=running shoes; price_min=None; price_max=None; quality=lightweight; negations=bulky
+18. backpack no leather -> category=accessories; product_type=backpack; price_min=None; price_max=None; quality=none; negations=leather
+19. jacket that is not waterproof -> category=clothing; product_type=jacket; price_min=None; price_max=None; quality=none; negations=waterproof
+20. laptop without touchscreen -> category=electronics; product_type=laptop; price_min=None; price_max=None; quality=none; negations=touchscreen
+21. shampoo no fragrance no sulfates -> category=other; product_type=shampoo; price_min=None; price_max=None; quality=none; negations=fragrance, sulfates
+22. camera bag without logos -> category=accessories; product_type=camera bag; price_min=None; price_max=None; quality=none; negations=logos
+23. dress shoes not black -> category=footwear; product_type=dress shoes; price_min=None; price_max=None; quality=none; negations=black
+24. tablet case that won't scratch screen -> category=accessories; product_type=tablet case; price_min=None; price_max=None; quality=none; negations=scratch screen
+25. protein powder not chocolate -> category=other; product_type=protein powder; price_min=None; price_max=None; quality=none; negations=chocolate
+26. lightweight hiking boot waterproof under $120 -> category=footwear; product_type=hiking boot; price_min=None; price_max=120.0; quality=lightweight; negations=none
+27. women's trail-running shoes between $60 and $100 -> category=footwear; product_type=trail-running shoes; price_min=60.0; price_max=100.0; quality=none; negations=none
+28. noise cancelling headphones under $200 with long battery -> category=electronics; product_type=headphones; price_min=None; price_max=200.0; quality=long_lasting; negations=none
+29. water-resistant jacket at 20% off not bulky -> category=clothing; product_type=jacket; price_min=None; price_max=None; quality=none; negations=bulky
+30. small laptop under $700 for video editing -> category=electronics; product_type=laptop; price_min=None; price_max=700.0; quality=fast; negations=none
+31. comfortable sandals for wide feet under $40 -> category=footwear; product_type=sandals; price_min=None; price_max=40.0; quality=comfortable; negations=none
+32. durable phone case no clear plastic under $25 -> category=accessories; product_type=phone case; price_min=None; price_max=25.0; quality=durable; negations=clear plastic
+33. warm socks for skiing not wool -> category=clothing; product_type=socks; price_min=None; price_max=None; quality=warm; negations=wool
+34. backpack for laptop waterproof less than $90 -> category=accessories; product_type=backpack; price_min=None; price_max=90.0; quality=none; negations=none
+35. camping tent for two people under $150 lightweight -> category=outdoor_gear; product_type=camping tent; price_min=None; price_max=150.0; quality=lightweight; negations=none
+36. minimalist watch around $100 no leather strap -> category=accessories; product_type=watch; price_min=100.0; price_max=100.0; quality=none; negations=leather strap
+37. kids tablet durable under $120 without ads -> category=electronics; product_type=tablet; price_min=None; price_max=120.0; quality=durable; negations=ads
+38. running belt for phone keys no bounce -> category=accessories; product_type=running belt; price_min=None; price_max=None; quality=none; negations=bounce
+39. blender strong enough for ice under $60 -> category=other; product_type=blender; price_min=None; price_max=60.0; quality=durable; negations=none
+40. desk lamp with usb c under $35 not too bright -> category=other; product_type=desk lamp; price_min=None; price_max=35.0; quality=none; negations=bright
+41. best value air purifier for allergies -> category=other; product_type=air purifier; price_min=None; price_max=None; quality=best; negations=none
+42. anniversary gift for husband who has everything -> category=other; product_type=gift; price_min=None; price_max=None; quality=none; negations=none
+43. replacement for discontinued running shoe -> category=footwear; product_type=running shoe; price_min=None; price_max=None; quality=none; negations=none
+44. jeans like levis 501 but stretchy -> category=clothing; product_type=jeans; price_min=None; price_max=None; quality=comfortable; negations=none
+45. phone for senior parent easy to use -> category=electronics; product_type=phone; price_min=None; price_max=None; quality=none; negations=none
+46. shoe that won't slip on restaurant floors -> category=footwear; product_type=shoe; price_min=None; price_max=None; quality=none; negations=slip
+47. present for 10 year old who hates screens -> category=other; product_type=gift; price_min=None; price_max=None; quality=none; negations=screens
+48. work bag that looks professional but fits gym clothes -> category=accessories; product_type=work bag; price_min=None; price_max=None; quality=none; negations=none
+49. hiking pants for hot weather no zip off legs -> category=clothing; product_type=hiking pants; price_min=None; price_max=None; quality=none; negations=zip off legs
+50. cheap headphones that do not leak sound -> category=electronics; product_type=headphones; price_min=None; price_max=None; quality=quiet; negations=leak sound
+
+Category Confusion Matrix
+-------------------------
+Rows are expected categories. Columns are predicted categories.
+expected \ predicted        footwear      clothing   electronics   accessories  outdoor_gear         other
+footwear                           5             0             0             1             2             0
+clothing                           5             0             0             2             1             0
+electronics                        4             0             0             0             7             0
+accessories                        4             0             0             1             5             0
+outdoor_gear                       0             0             0             0             1             0
+other                              6             0             0             2             4             0
+
+Worst Intent Matches
+--------------------
+Query: present for 10 year old who hates screens
+  expected: category=other, price=(None, None), quality=none, negations=screens
+  predicted: category=footwear, price=none, quality=none, negations=none, unknown_tokens=7/8
+  scores: constraints=100.0%, negation_recall=0.0%, overall=35.0%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny; negation decoder keeps only the first lookahead token instead of a full phrase.
+Query: something cozy for winter
+  expected: category=clothing, price=(None, None), quality=warm, comfortable, negations=none
+  predicted: category=accessories, price=none, quality=none, negations=none, unknown_tokens=2/4
+  scores: constraints=50.0%, negation_recall=100.0%, overall=42.5%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny; the current constraint decoder only handles prices and exact quality keywords.
+Query: small laptop under $700 for video editing
+  expected: category=electronics, price=(None, 700.0), quality=fast, negations=none
+  predicted: category=outdoor_gear, price=min=None, max=700.0, quality=none, negations=none, unknown_tokens=4/7
+  scores: constraints=50.0%, negation_recall=100.0%, overall=42.5%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny; the current constraint decoder only handles prices and exact quality keywords.
+Query: blender strong enough for ice under $60
+  expected: category=other, price=(None, 60.0), quality=durable, negations=none
+  predicted: category=outdoor_gear, price=min=None, max=60.0, quality=none, negations=none, unknown_tokens=5/7
+  scores: constraints=50.0%, negation_recall=100.0%, overall=42.5%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny; the current constraint decoder only handles prices and exact quality keywords.
+Query: jeans like levis 501 but stretchy
+  expected: category=clothing, price=(None, None), quality=comfortable, negations=none
+  predicted: category=outdoor_gear, price=none, quality=none, negations=none, unknown_tokens=6/6
+  scores: constraints=50.0%, negation_recall=100.0%, overall=42.5%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny; the current constraint decoder only handles prices and exact quality keywords.
+Query: cheap headphones that do not leak sound
+  expected: category=electronics, price=(None, None), quality=quiet, negations=leak sound
+  predicted: category=footwear, price=none, quality=none, negations=leak, unknown_tokens=4/7
+  scores: constraints=50.0%, negation_recall=100.0%, overall=42.5%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny; the current constraint decoder only handles prices and exact quality keywords.
+Query: cheap laptop that actually lasts
+  expected: category=electronics, price=(None, None), quality=long_lasting, negations=none
+  predicted: category=footwear, price=none, quality=long_lasting, negations=none, unknown_tokens=0/5
+  scores: constraints=100.0%, negation_recall=100.0%, overall=60.0%
+  why: category came from random weights rather than learned product taxonomy.
+Query: comfortable office chair under $150
+  expected: category=other, price=(None, 150.0), quality=comfortable, negations=none
+  predicted: category=outdoor_gear, price=min=None, max=150.0, quality=comfortable, negations=none, unknown_tokens=4/5
+  scores: constraints=100.0%, negation_recall=100.0%, overall=60.0%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny.
+Query: wireless earbuds around $50
+  expected: category=electronics, price=(50.0, 50.0), quality=none, negations=none
+  predicted: category=outdoor_gear, price=min=50.0, max=50.0, around=50.0, quality=none, negations=none, unknown_tokens=4/4
+  scores: constraints=100.0%, negation_recall=100.0%, overall=60.0%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny.
+Query: waterproof phone case for iphone
+  expected: category=accessories, price=(None, None), quality=none, negations=none
+  predicted: category=footwear, price=none, quality=none, negations=none, unknown_tokens=4/5
+  scores: constraints=100.0%, negation_recall=100.0%, overall=60.0%
+  why: category came from random weights rather than learned product taxonomy; many important words were encoded as <UNK> because the vocabulary is tiny.
+
+Architecture-Level Error Analysis
+---------------------------------
+- Category errors dominate because the category head is an untrained softmax over random encoder features. There is no supervised signal that teaches 'shoe' -> footwear or 'laptop' -> electronics.
+- The vocabulary is built from five demo training sentences. Most real query words become <UNK>, so many different searches collapse toward similar token ID sequences before attention runs.
+- Price extraction works best because it bypasses the neural path and uses explicit regex decoders over the raw query.
+- Negation extraction catches one token after markers such as 'not', 'no', and 'without'. It misses multi-word negations such as 'noise cancellation', 'clear plastic', and 'leak sound' because there is no span model.
+- Quality extraction is keyword-only. It finds exact learned words such as 'best', 'warm', 'durable', and 'lightweight', but it cannot infer semantic equivalents such as 'cozy' -> warm or 'video editing' -> fast.

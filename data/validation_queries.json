@@ -1,0 +1,1162 @@
+[
+  {
+    "query": "need wide sneakers for wedding weekend under $100 but no slippery bottom",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "slippery bottom"
+    ],
+    "context": "wedding weekend"
+  },
+  {
+    "query": "smth arch support for airport travel dont care brand just not platform",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "arch support"
+    ],
+    "negations": [
+      "platform"
+    ],
+    "context": "airport travel"
+  },
+  {
+    "query": "rain boots that is actually black and better than vans",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "black"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who plays pickup basketball not asics maybe $200",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "asics"
+    ],
+    "context": "plays pickup basketball"
+  },
+  {
+    "query": "kids cleats recs wide toe box cheapish no high arch",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "wide toe box"
+    ],
+    "negations": [
+      "high arch"
+    ],
+    "context": null
+  },
+  {
+    "query": "hiking trip coming up need running shoes under 500 dollars",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "hiking trip"
+  },
+  {
+    "query": "trail sneakers for someone who runs every morning but hates white soles",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "white soles"
+    ],
+    "context": "runs every morning"
+  },
+  {
+    "query": "is there work boots like new balance but lightweight and less $$",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "lightweight",
+      "lightweight"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "non slip option for wedding weekend not fancy just works",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "non slip"
+    ],
+    "negations": [
+      "crocs"
+    ],
+    "context": "wedding weekend"
+  },
+  {
+    "query": "basketball shoes doesnt suck for airport travel no platform pls",
+    "category": "footwear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "platform"
+    ],
+    "context": "airport travel"
+  },
+  {
+    "query": "need linen shirt for summer wedding under $100 but no hood",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "hood"
+    ],
+    "context": "summer wedding"
+  },
+  {
+    "query": "smth stretchy for school pictures dont care brand just not polyester",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "stretchy"
+    ],
+    "negations": [
+      "polyester"
+    ],
+    "context": "school pictures"
+  },
+  {
+    "query": "dress that is actually breathable and better than north face",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "breathable"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who needs gym clothes not h&m maybe $200",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "h&m"
+    ],
+    "context": "needs gym clothes"
+  },
+  {
+    "query": "pajamas recs warm cheapish no itchy fabric",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "warm",
+      "warm"
+    ],
+    "negations": [
+      "itchy fabric"
+    ],
+    "context": null
+  },
+  {
+    "query": "snow trip coming up need winter jacket under 500 dollars",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "snow trip"
+  },
+  {
+    "query": "hoodie for someone who is always cold but hates crop top",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "crop top"
+    ],
+    "context": "is always cold"
+  },
+  {
+    "query": "is there jeans like patagonia but water resistant and less $$",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "water resistant"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "black option for summer wedding not fancy just works",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "black"
+    ],
+    "negations": [
+      "levi's"
+    ],
+    "context": "summer wedding"
+  },
+  {
+    "query": "rain coat doesnt suck for school pictures no polyester pls",
+    "category": "clothing",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "polyester"
+    ],
+    "context": "school pictures"
+  },
+  {
+    "query": "need gaming monitor for tiny apartment under $100 but no touch screen",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "touch screen"
+    ],
+    "context": "tiny apartment"
+  },
+  {
+    "query": "smth small for road trip dont care brand just not proprietary cable",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "small"
+    ],
+    "negations": [
+      "proprietary cable"
+    ],
+    "context": "road trip"
+  },
+  {
+    "query": "smart watch that is actually backlit and better than dell",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "backlit"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who listens to podcasts not logitech maybe $200",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "logitech"
+    ],
+    "context": "listens to podcasts"
+  },
+  {
+    "query": "portable power bank recs long battery cheapish no bluetooth lag",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "long battery"
+    ],
+    "negations": [
+      "bluetooth lag"
+    ],
+    "context": null
+  },
+  {
+    "query": "long flights coming up need laptop under 500 dollars",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "long flights"
+  },
+  {
+    "query": "wireless earbuds for someone who is starting college but hates curved screen",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "curved screen"
+    ],
+    "context": "is starting college"
+  },
+  {
+    "query": "is there phone charger like sony but noise canceling and less $$",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "noise canceling"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "usb c option for tiny apartment not fancy just works",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "usb c"
+    ],
+    "negations": [
+      "bose"
+    ],
+    "context": "tiny apartment"
+  },
+  {
+    "query": "bluetooth speaker doesnt suck for road trip no proprietary cable pls",
+    "category": "electronics",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "proprietary cable"
+    ],
+    "context": "road trip"
+  },
+  {
+    "query": "need belt for school laptop under $100 but no magnet",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "magnet"
+    ],
+    "context": "school laptop"
+  },
+  {
+    "query": "smth lightweight for gym locker dont care brand just not zipper",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "lightweight",
+      "lightweight"
+    ],
+    "negations": [
+      "zipper"
+    ],
+    "context": "gym locker"
+  },
+  {
+    "query": "travel pouch that is actually anti theft and better than bellroy",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "anti theft"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who breaks phone cases not otterbox maybe $200",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "otterbox"
+    ],
+    "context": "breaks phone cases"
+  },
+  {
+    "query": "key organizer recs minimal cheapish no metal clasp",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "minimal"
+    ],
+    "negations": [
+      "metal clasp"
+    ],
+    "context": null
+  },
+  {
+    "query": "concert bag rules coming up need backpack under 500 dollars",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "concert bag rules"
+  },
+  {
+    "query": "wallet for someone who commutes by train but hates scratchy wool",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "scratchy wool"
+    ],
+    "context": "commutes by train"
+  },
+  {
+    "query": "is there watch like ray ban but black and less $$",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "black"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "durable option for school laptop not fancy just works",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "durable",
+      "durable"
+    ],
+    "negations": [
+      "casio"
+    ],
+    "context": "school laptop"
+  },
+  {
+    "query": "tote bag doesnt suck for gym locker no zipper pls",
+    "category": "accessories",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "zipper"
+    ],
+    "context": "gym locker"
+  },
+  {
+    "query": "need water filter for scout trip under $100 but no fragile clips",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "fragile clips"
+    ],
+    "context": "scout trip"
+  },
+  {
+    "query": "smth easy setup for desert weekend dont care brand just not loud fabric",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "easy",
+      "easy setup"
+    ],
+    "negations": [
+      "loud fabric"
+    ],
+    "context": "desert weekend"
+  },
+  {
+    "query": "camp stove that is actually two person and better than yeti",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "two person"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who likes national parks not osprey maybe $200",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "osprey"
+    ],
+    "context": "likes national parks"
+  },
+  {
+    "query": "hammock recs lightweight cheapish no heavy frame",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "lightweight",
+      "lightweight"
+    ],
+    "negations": [
+      "heavy frame"
+    ],
+    "context": null
+  },
+  {
+    "query": "car camping coming up need camping tent under 500 dollars",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "car camping"
+  },
+  {
+    "query": "sleeping bag for someone who just started camping but hates bright color",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "bright color"
+    ],
+    "context": "just started camping"
+  },
+  {
+    "query": "is there hiking backpack like patagonia but compact and less $$",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "compact"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "bear safe option for scout trip not fancy just works",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "bear safe"
+    ],
+    "negations": [
+      "marmot"
+    ],
+    "context": "scout trip"
+  },
+  {
+    "query": "rain jacket doesnt suck for desert weekend no loud fabric pls",
+    "category": "outdoor_gear",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "loud fabric"
+    ],
+    "context": "desert weekend"
+  },
+  {
+    "query": "need snack box for road trip under $100 but no artificial sweetener",
+    "category": "food",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "artificial sweetener"
+    ],
+    "context": "road trip"
+  },
+  {
+    "query": "smth decaf for workout recovery dont care brand just not shellfish",
+    "category": "food",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "decaf"
+    ],
+    "negations": [
+      "shellfish"
+    ],
+    "context": "workout recovery"
+  },
+  {
+    "query": "granola that is actually single origin and better than goya",
+    "category": "food",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "single origin"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who just moved out not whole foods maybe $200",
+    "category": "food",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "whole foods"
+    ],
+    "context": "just moved out"
+  },
+  {
+    "query": "meal kit recs organic cheapish no dairy",
+    "category": "food",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "organic"
+    ],
+    "negations": [
+      "dairy"
+    ],
+    "context": null
+  },
+  {
+    "query": "quick breakfast coming up need coffee beans under 500 dollars",
+    "category": "food",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "quick breakfast"
+  },
+  {
+    "query": "protein bars for someone who loves cooking but hates soy",
+    "category": "food",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "soy"
+    ],
+    "context": "loves cooking"
+  },
+  {
+    "query": "is there hot sauce like trader joe's but spicy and less $$",
+    "category": "food",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "spicy"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "high protein option for road trip not fancy just works",
+    "category": "food",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "high protein"
+    ],
+    "negations": [
+      "blue bottle"
+    ],
+    "context": "road trip"
+  },
+  {
+    "query": "tea sampler doesnt suck for workout recovery no shellfish pls",
+    "category": "food",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "shellfish"
+    ],
+    "context": "workout recovery"
+  },
+  {
+    "query": "need sheets for dry winter air under $100 but no cord",
+    "category": "home",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "cord"
+    ],
+    "context": "dry winter air"
+  },
+  {
+    "query": "smth blackout for messy closet dont care brand just not down feathers",
+    "category": "home",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "blackout"
+    ],
+    "negations": [
+      "down feathers"
+    ],
+    "context": "messy closet"
+  },
+  {
+    "query": "office chair that is actually easy clean and better than target",
+    "category": "home",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "easy",
+      "easy clean"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who needs better sleep not oxo maybe $200",
+    "category": "home",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "oxo"
+    ],
+    "context": "needs better sleep"
+  },
+  {
+    "query": "humidifier recs quiet cheapish no scent",
+    "category": "home",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "quiet",
+      "quiet"
+    ],
+    "negations": [
+      "scent"
+    ],
+    "context": null
+  },
+  {
+    "query": "guest room coming up need desk lamp under 500 dollars",
+    "category": "home",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "guest room"
+  },
+  {
+    "query": "air purifier for someone who just bought a house but hates assembly",
+    "category": "home",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "assembly"
+    ],
+    "context": "just bought a house"
+  },
+  {
+    "query": "is there throw blanket like oxo but non toxic and less $$",
+    "category": "home",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "non toxic"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "ergonomic option for dry winter air not fancy just works",
+    "category": "home",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "ergonomic"
+    ],
+    "negations": [
+      "shark"
+    ],
+    "context": "dry winter air"
+  },
+  {
+    "query": "vacuum doesnt suck for messy closet no down feathers pls",
+    "category": "home",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "down feathers"
+    ],
+    "context": "messy closet"
+  },
+  {
+    "query": "need bike helmet for garage gym under $100 but no strong smell",
+    "category": "sports",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "strong smell"
+    ],
+    "context": "garage gym"
+  },
+  {
+    "query": "smth foldable for company softball dont care brand just not adult size",
+    "category": "sports",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "foldable"
+    ],
+    "negations": [
+      "adult size"
+    ],
+    "context": "company softball"
+  },
+  {
+    "query": "golf glove that is actually padded and better than callaway",
+    "category": "sports",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "padded"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who rides bikes to work not speedo maybe $200",
+    "category": "sports",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "speedo"
+    ],
+    "context": "rides bikes to work"
+  },
+  {
+    "query": "baseball bat recs beginner cheapish no carbon fiber",
+    "category": "sports",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "beginner"
+    ],
+    "negations": [
+      "carbon fiber"
+    ],
+    "context": null
+  },
+  {
+    "query": "first tennis lesson coming up need yoga mat under 500 dollars",
+    "category": "sports",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "first tennis lesson"
+  },
+  {
+    "query": "basketball for someone who started yoga but hates metal spikes",
+    "category": "sports",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "metal spikes"
+    ],
+    "context": "started yoga"
+  },
+  {
+    "query": "is there tennis racket like adidas but lightweight and less $$",
+    "category": "sports",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "lightweight",
+      "lightweight"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "competition size option for garage gym not fancy just works",
+    "category": "sports",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "competition size"
+    ],
+    "negations": [
+      "spalding"
+    ],
+    "context": "garage gym"
+  },
+  {
+    "query": "soccer ball doesnt suck for company softball no adult size pls",
+    "category": "sports",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "adult size"
+    ],
+    "context": "company softball"
+  },
+  {
+    "query": "need body wash for teen skincare under $100 but no silicone",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "silicone"
+    ],
+    "context": "teen skincare"
+  },
+  {
+    "query": "smth hydrating for wedding makeup dont care brand just not strong scent",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "hydrating"
+    ],
+    "negations": [
+      "strong scent"
+    ],
+    "context": "wedding makeup"
+  },
+  {
+    "query": "retinol serum that is actually travel size and better than ordinary",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "travel size"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who has curly hair not dove maybe $200",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "dove"
+    ],
+    "context": "has curly hair"
+  },
+  {
+    "query": "beard oil recs sensitive skin cheapish no parabens",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "sensitive skin"
+    ],
+    "negations": [
+      "parabens"
+    ],
+    "context": null
+  },
+  {
+    "query": "daily office makeup coming up need sunscreen under 500 dollars",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "daily office makeup"
+  },
+  {
+    "query": "face moisturizer for someone who loves skincare but hates white cast",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "white cast"
+    ],
+    "context": "loves skincare"
+  },
+  {
+    "query": "is there shampoo like olaplex but waterproof and less $$",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "waterproof"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "matte option for teen skincare not fancy just works",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "matte"
+    ],
+    "negations": [
+      "dyson"
+    ],
+    "context": "teen skincare"
+  },
+  {
+    "query": "lip balm doesnt suck for wedding makeup no strong scent pls",
+    "category": "beauty",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "strong scent"
+    ],
+    "context": "wedding makeup"
+  },
+  {
+    "query": "need craft kit for rainy day under $100 but no loud sounds",
+    "category": "other",
+    "price_min": null,
+    "price_max": 100.0,
+    "quality_signals": [],
+    "negations": [
+      "loud sounds"
+    ],
+    "context": "rainy day"
+  },
+  {
+    "query": "smth simple for small apartment dont care brand just not adult themes",
+    "category": "other",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "simple"
+    ],
+    "negations": [
+      "adult themes"
+    ],
+    "context": "small apartment"
+  },
+  {
+    "query": "luggage tag that is actually creative and better than amazon",
+    "category": "other",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "creative"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "gift for cousin who loves crafts not target maybe $200",
+    "category": "other",
+    "price_min": null,
+    "price_max": 200.0,
+    "quality_signals": [],
+    "negations": [
+      "target"
+    ],
+    "context": "loves crafts"
+  },
+  {
+    "query": "gift card recs reusable cheapish no small pieces",
+    "category": "other",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "cheap",
+      "reusable"
+    ],
+    "negations": [
+      "small pieces"
+    ],
+    "context": null
+  },
+  {
+    "query": "new hobby coming up need notebook under 500 dollars",
+    "category": "other",
+    "price_min": null,
+    "price_max": 500.0,
+    "quality_signals": [],
+    "negations": [],
+    "context": "new hobby"
+  },
+  {
+    "query": "planner for someone who has everything but hates plastic",
+    "category": "other",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "plastic"
+    ],
+    "context": "has everything"
+  },
+  {
+    "query": "is there pet toy like kong but magnetic and less $$",
+    "category": "other",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "magnetic"
+    ],
+    "negations": [],
+    "context": null
+  },
+  {
+    "query": "durable option for rainy day not fancy just works",
+    "category": "other",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [
+      "durable",
+      "durable"
+    ],
+    "negations": [
+      "anker"
+    ],
+    "context": "rainy day"
+  },
+  {
+    "query": "book light doesnt suck for small apartment no adult themes pls",
+    "category": "other",
+    "price_min": null,
+    "price_max": null,
+    "quality_signals": [],
+    "negations": [
+      "adult themes"
+    ],
+    "context": "small apartment"
+  }
+]

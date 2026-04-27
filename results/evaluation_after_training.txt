@@ -1,0 +1,456 @@
+Evaluation After Training
+=========================
+
+Weights: /home/kousik/semantic-field-search-engine/data/best_weights.json
+Best epoch: 51
+Best validation loss: 1.1247293969813552
+Weights shape check:
+  W1: expected (64, 32), loaded (64, 32) [OK]
+  W2: expected (32, 64), loaded (32, 64) [OK]
+  W_category: expected (64, 10), loaded (64, 10) [OK]
+  W_negation: expected (64, 144), loaded (64, 144) [OK]
+  W_price: expected (64, 1), loaded (64, 1) [OK]
+  W_quality: expected (64, 118), loaded (64, 118) [OK]
+  Wk: expected (64, 64), loaded (64, 64) [OK]
+  Wq: expected (64, 64), loaded (64, 64) [OK]
+  Wv: expected (64, 64), loaded (64, 64) [OK]
+  b1: expected (32,), loaded (32,) [OK]
+  b2: expected (64,), loaded (64,) [OK]
+  b_category: expected (10,), loaded (10,) [OK]
+  b_negation: expected (144,), loaded (144,) [OK]
+  b_price: expected (1,), loaded (1,) [OK]
+  b_quality: expected (118,), loaded (118,) [OK]
+  embedding_matrix: expected (2066, 64), loaded (2066, 64) [OK]
+
+Explicit Signal Gates
+--------------------
+Quality labels now come from QualityPresenceHead, which returns an empty list unless a label has explicit trigger evidence in the query tokens. Negation labels come from NegationSpanHead, which also requires an explicit marker.
+The negation threshold table is retained for comparability, but the selected threshold no longer changes final negation labels; marker detection controls false positives.
+Reference negation threshold: 0.30 (max recall - false_positive_rate = 0.710)
+threshold  recall  false_positive_rate  recall_minus_fpr
+0.30        71.4%                 0.4%  0.710
+0.35        71.4%                 0.4%  0.710
+0.40        71.4%                 0.4%  0.710
+0.45        71.4%                 0.4%  0.710
+0.50        71.4%                 0.4%  0.710
+0.55        71.4%                 0.4%  0.710
+0.60        71.4%                 0.4%  0.710
+0.65        71.4%                 0.4%  0.710
+0.70        71.4%                 0.4%  0.710
+
+Original 50-query evaluation
+----------------------------
+BEFORE TRAINING          AFTER TRAINING
+Category:      14.0%  ->   82.0%
+Constraints:   95.0%  ->   94.5%
+Negation:      98.0%  ->   90.0%
+Negation false positive rate: 0.1%
+Intent match:  63.4%  ->   88.4%
+
+100-query validation set
+------------------------
+Category accuracy: 90.0%
+Constraint extraction accuracy: 97.8%
+Negation recall: 80.0%
+Negation ROC recall: 71.4%
+Negation false positive rate: 0.4%
+Overall intent match score: 90.2%
+
+Negation Span Target
+--------------------
+Not met: validation negation recall is 71.4% and false positive rate is 0.4%; target is recall > 90% and false positive rate < 20%.
+The marker gate eliminates false positives on no-marker queries; remaining misses are span or vocabulary coverage issues.
+
+Target Check
+------------
+Original evaluation missed constraint_accuracy: actual 94.5% < target 95.0%. Why: quality extraction is now explicit-token gated, so it misses labels whose evidence is not covered by the lexicon. Next training step: expand the quality trigger lexicon with observed synonym phrases.
+Original evaluation missed negation_recall: actual 90.0% < target 95.0%. Why: the marker/span decoder misses negations when the marker is absent from the tokenizer vocabulary or the span wording is outside the label vocabulary. Next training step: expand marker coverage and add canonical labels for common excluded spans.
+Validation set missed negation_recall: actual 80.0% < target 95.0%. Why: the marker/span decoder misses negations when the marker is absent from the tokenizer vocabulary or the span wording is outside the label vocabulary. Next training step: expand marker coverage and add canonical labels for common excluded spans.
+
+Error Analysis: Original 50-query Set
+-------------------------------------
+1. Query: cheap laptop that actually lasts
+  predicted: category=accessories; price=none; quality=cheap, durable, long lasting, long_lasting, modern; negations=none
+  correct:   category=electronics; price_min=None; price_max=None; quality=long_lasting; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate electronics from accessories for these product words.
+  top categories: accessories=0.682, electronics=0.273, clothing=0.009
+2. Query: comfortable office chair under $150
+  predicted: category=home; price=price_min=None, price_max=150.0; quality=comfortable; negations=none
+  correct:   category=other; price_min=None; price_max=150.0; quality=comfortable; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from home for these product words.
+  top categories: home=0.752, other=0.103, clothing=0.055
+3. Query: lightweight travel stroller
+  predicted: category=accessories; price=none; quality=lightweight, light; negations=none
+  correct:   category=other; price_min=None; price_max=None; quality=lightweight; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from accessories for these product words.
+  top categories: accessories=0.781, other=0.210, footwear=0.003
+4. Query: something cozy for winter
+  predicted: category=home; price=none; quality=cozy, comfortable; negations=none
+  correct:   category=clothing; price_min=None; price_max=None; quality=warm, comfortable; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate clothing from home for these product words.
+  top categories: home=0.441, clothing=0.423, other=0.065
+5. Query: headphones without noise cancellation
+  predicted: category=electronics; price=none; quality=none; negations=silicone, coach
+  correct:   category=electronics; price_min=None; price_max=None; quality=none; negations=noise cancellation
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: electronics=0.733, beauty=0.093, clothing=0.033
+6. Query: running shoes not too bulky
+  predicted: category=accessories; price=none; quality=not bulky, travel friendly, packable; negations=oxo, bulky
+  correct:   category=footwear; price_min=None; price_max=None; quality=lightweight; negations=bulky
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate footwear from accessories for these product words.
+  top categories: accessories=0.659, footwear=0.208, sports=0.114
+7. Query: jacket that is not waterproof
+  predicted: category=other; price=none; quality=none; negations=waterproof
+  correct:   category=clothing; price_min=None; price_max=None; quality=none; negations=waterproof
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate clothing from other for these product words.
+  top categories: other=0.454, clothing=0.364, outdoor_gear=0.056
+8. Query: shampoo no fragrance no sulfates
+  predicted: category=beauty; price=none; quality=none; negations=fragrance, sulfates
+  correct:   category=other; price_min=None; price_max=None; quality=none; negations=fragrance, sulfates
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from beauty for these product words.
+  top categories: beauty=0.842, other=0.061, accessories=0.026
+9. Query: camera bag without logos
+  predicted: category=accessories; price=none; quality=none; negations=logo
+  correct:   category=accessories; price_min=None; price_max=None; quality=none; negations=logos
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: accessories=0.973, sports=0.009, outdoor_gear=0.009
+10. Query: tablet case that won't scratch screen
+  predicted: category=accessories; price=none; quality=none; negations=none
+  correct:   category=accessories; price_min=None; price_max=None; quality=none; negations=scratch screen
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: accessories=0.626, electronics=0.342, other=0.006
+11. Query: noise cancelling headphones under $200 with long battery
+  predicted: category=electronics; price=price_min=None, price_max=200.0; quality=noise canceling, long battery; negations=none
+  correct:   category=electronics; price_min=None; price_max=200.0; quality=long_lasting; negations=none
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): long_lasting.
+  top categories: electronics=0.961, accessories=0.027, beauty=0.004
+12. Query: small laptop under $700 for video editing
+  predicted: category=electronics; price=price_min=None, price_max=700.0; quality=small, compact, modern, good, cheap but decent; negations=none
+  correct:   category=electronics; price_min=None; price_max=700.0; quality=fast; negations=none
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): fast.
+  top categories: electronics=0.858, accessories=0.068, other=0.022
+13. Query: desk lamp with usb c under $35 not too bright
+  predicted: category=home; price=price_min=None, price_max=35.0; quality=usb c, rechargeable, fun, vegan; negations=oxo, bright
+  correct:   category=other; price_min=None; price_max=35.0; quality=none; negations=bright
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from home for these product words.
+  top categories: home=0.379, other=0.342, electronics=0.192
+14. Query: jeans like levis 501 but stretchy
+  predicted: category=clothing; price=none; quality=stretchy; negations=none
+  correct:   category=clothing; price_min=None; price_max=None; quality=comfortable; negations=none
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): comfortable.
+  top categories: clothing=0.925, footwear=0.015, outdoor_gear=0.012
+15. Query: phone for senior parent easy to use
+  predicted: category=other; price=none; quality=easy; negations=none
+  correct:   category=electronics; price_min=None; price_max=None; quality=none; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate electronics from other for these product words.
+  top categories: other=0.402, electronics=0.223, accessories=0.086
+16. Query: shoe that won't slip on restaurant floors
+  predicted: category=footwear; price=none; quality=grippy, non slip; negations=none
+  correct:   category=footwear; price_min=None; price_max=None; quality=none; negations=slip
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: footwear=0.882, sports=0.020, clothing=0.019
+17. Query: present for 10 year old who hates screens
+  predicted: category=other; price=none; quality=gift; negations=none
+  correct:   category=other; price_min=None; price_max=None; quality=none; negations=screens
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: other=0.542, clothing=0.077, home=0.072
+18. Query: cheap headphones that do not leak sound
+  predicted: category=electronics; price=none; quality=cheap, cheap but good, cheap but decent; negations=leak sound
+  correct:   category=electronics; price_min=None; price_max=None; quality=quiet; negations=leak sound
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): quiet.
+  top categories: electronics=0.820, sports=0.044, accessories=0.040
+
+Error Analysis: Validation Set
+------------------------------
+1. Query: smth arch support for airport travel dont care brand just not platform
+  predicted: category=accessories; price=none; quality=arch support, dressy, grippy, non slip; negations=casper, timberland, platform
+  correct:   category=footwear; price_min=None; price_max=None; quality=arch support; negations=platform
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate footwear from accessories for these product words.
+  top categories: accessories=0.354, footwear=0.190, electronics=0.093
+2. Query: kids cleats recs wide toe box cheapish no high arch
+  predicted: category=footwear; price=none; quality=wide toe box; negations=high arch
+  correct:   category=footwear; price_min=None; price_max=None; quality=cheap, wide toe box; negations=high arch
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: footwear=0.880, sports=0.039, food=0.034
+3. Query: trail sneakers for someone who runs every morning but hates white soles
+  predicted: category=footwear; price=none; quality=gift; negations=none
+  correct:   category=footwear; price_min=None; price_max=None; quality=none; negations=white soles
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: footwear=0.784, clothing=0.041, outdoor_gear=0.033
+4. Query: non slip option for wedding weekend not fancy just works
+  predicted: category=electronics; price=none; quality=grippy, non slip; negations=slip, crop top, fanny pack, power bank
+  correct:   category=footwear; price_min=None; price_max=None; quality=non slip; negations=crocs
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate footwear from electronics for these product words.
+  top categories: electronics=0.252, accessories=0.247, sports=0.200
+5. Query: pajamas recs warm cheapish no itchy fabric
+  predicted: category=clothing; price=none; quality=warm, office casual; negations=itchy fabric
+  correct:   category=clothing; price_min=None; price_max=None; quality=cheap, warm, warm; negations=itchy fabric
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: clothing=0.837, outdoor_gear=0.090, electronics=0.016
+6. Query: hoodie for someone who is always cold but hates crop top
+  predicted: category=clothing; price=none; quality=best, plus size, gift, petite; negations=none
+  correct:   category=clothing; price_min=None; price_max=None; quality=none; negations=crop top
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: clothing=0.782, other=0.090, food=0.024
+7. Query: black option for summer wedding not fancy just works
+  predicted: category=electronics; price=none; quality=black, dressy; negations=fanny pack, power bank
+  correct:   category=clothing; price_min=None; price_max=None; quality=black; negations=levi's
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate clothing from electronics for these product words.
+  top categories: electronics=0.359, accessories=0.357, sports=0.061
+8. Query: portable power bank recs long battery cheapish no bluetooth lag
+  predicted: category=electronics; price=none; quality=lightweight, portable, long battery; negations=bluetooth lag
+  correct:   category=electronics; price_min=None; price_max=None; quality=cheap, long battery; negations=bluetooth lag
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: electronics=0.948, accessories=0.043, outdoor_gear=0.002
+9. Query: wireless earbuds for someone who is starting college but hates curved screen
+  predicted: category=electronics; price=none; quality=gift, fast charging, rechargeable; negations=none
+  correct:   category=electronics; price_min=None; price_max=None; quality=none; negations=curved screen
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: electronics=0.557, other=0.176, clothing=0.066
+10. Query: usb c option for tiny apartment not fancy just works
+  predicted: category=electronics; price=none; quality=usb c, rechargeable, small space; negations=fanny pack, power bank
+  correct:   category=electronics; price_min=None; price_max=None; quality=usb c; negations=bose
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: electronics=0.842, other=0.076, accessories=0.033
+11. Query: key organizer recs minimal cheapish no metal clasp
+  predicted: category=accessories; price=none; quality=simple, minimal; negations=metal clasp
+  correct:   category=accessories; price_min=None; price_max=None; quality=cheap, minimal; negations=metal clasp
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: accessories=0.965, other=0.012, home=0.010
+12. Query: wallet for someone who commutes by train but hates scratchy wool
+  predicted: category=accessories; price=none; quality=gift; negations=none
+  correct:   category=accessories; price_min=None; price_max=None; quality=none; negations=scratchy wool
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: accessories=0.475, other=0.146, clothing=0.138
+13. Query: durable option for school laptop not fancy just works
+  predicted: category=electronics; price=none; quality=durable, cute, modern; negations=fanny pack, power bank
+  correct:   category=accessories; price_min=None; price_max=None; quality=durable, durable; negations=casio
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate accessories from electronics for these product words.
+  top categories: electronics=0.582, accessories=0.382, sports=0.012
+14. Query: hammock recs lightweight cheapish no heavy frame
+  predicted: category=outdoor_gear; price=none; quality=lightweight, light, rechargeable; negations=heavy frame
+  correct:   category=outdoor_gear; price_min=None; price_max=None; quality=cheap, lightweight, lightweight; negations=heavy frame
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: outdoor_gear=0.823, accessories=0.056, footwear=0.047
+15. Query: sleeping bag for someone who just started camping but hates bright color
+  predicted: category=outdoor_gear; price=none; quality=fun, gift, portable, travel friendly, beginner friendly, kid friendly, curly hair; negations=none
+  correct:   category=outdoor_gear; price_min=None; price_max=None; quality=none; negations=bright color
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: outdoor_gear=0.763, accessories=0.059, sports=0.037
+16. Query: bear safe option for scout trip not fancy just works
+  predicted: category=electronics; price=none; quality=bear safe, non toxic, safe, lightweight, portable; negations=fanny pack, power bank
+  correct:   category=outdoor_gear; price_min=None; price_max=None; quality=bear safe; negations=marmot
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate outdoor_gear from electronics for these product words.
+  top categories: electronics=0.374, accessories=0.236, other=0.118
+17. Query: meal kit recs organic cheapish no dairy
+  predicted: category=food; price=none; quality=organic, family size; negations=dairy
+  correct:   category=food; price_min=None; price_max=None; quality=cheap, organic; negations=dairy
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: food=0.882, beauty=0.027, other=0.027
+18. Query: protein bars for someone who loves cooking but hates soy
+  predicted: category=food; price=none; quality=high protein, gift, black; negations=none
+  correct:   category=food; price_min=None; price_max=None; quality=none; negations=soy
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: food=0.754, other=0.116, home=0.026
+19. Query: high protein option for road trip not fancy just works
+  predicted: category=electronics; price=none; quality=high protein, lightweight, portable; negations=fanny pack, power bank
+  correct:   category=food; price_min=None; price_max=None; quality=high protein; negations=blue bottle
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate food from electronics for these product words.
+  top categories: electronics=0.440, accessories=0.178, food=0.140
+20. Query: humidifier recs quiet cheapish no scent
+  predicted: category=home; price=none; quality=quiet; negations=scent
+  correct:   category=home; price_min=None; price_max=None; quality=cheap, quiet, quiet; negations=scent
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: home=0.555, beauty=0.228, outdoor_gear=0.054
+21. Query: air purifier for someone who just bought a house but hates assembly
+  predicted: category=home; price=none; quality=blackout, gift; negations=none
+  correct:   category=home; price_min=None; price_max=None; quality=none; negations=assembly
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: home=0.588, other=0.324, electronics=0.023
+22. Query: ergonomic option for dry winter air not fancy just works
+  predicted: category=home; price=none; quality=ergonomic, comfortable, waterproof, blackout; negations=fanny pack, power bank
+  correct:   category=home; price_min=None; price_max=None; quality=ergonomic; negations=shark
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: home=0.591, electronics=0.136, other=0.098
+23. Query: baseball bat recs beginner cheapish no carbon fiber
+  predicted: category=sports; price=none; quality=beginner, modern; negations=carbon fiber
+  correct:   category=sports; price_min=None; price_max=None; quality=cheap, beginner; negations=carbon fiber
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: sports=0.884, outdoor_gear=0.029, beauty=0.025
+24. Query: basketball for someone who started yoga but hates metal spikes
+  predicted: category=sports; price=none; quality=gift; negations=none
+  correct:   category=sports; price_min=None; price_max=None; quality=none; negations=metal spikes
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: sports=0.716, footwear=0.065, other=0.051
+25. Query: competition size option for garage gym not fancy just works
+  predicted: category=sports; price=none; quality=competition size; negations=fanny pack, power bank
+  correct:   category=sports; price_min=None; price_max=None; quality=competition size; negations=spalding
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: sports=0.492, accessories=0.322, electronics=0.105
+26. Query: beard oil recs sensitive skin cheapish no parabens
+  predicted: category=beauty; price=none; quality=gentle, sensitive skin; negations=parabens
+  correct:   category=beauty; price_min=None; price_max=None; quality=cheap, sensitive skin; negations=parabens
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: beauty=0.966, food=0.014, clothing=0.005
+27. Query: face moisturizer for someone who loves skincare but hates white cast
+  predicted: category=beauty; price=none; quality=gift; negations=none
+  correct:   category=beauty; price_min=None; price_max=None; quality=none; negations=white cast
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: beauty=0.765, other=0.041, footwear=0.040
+28. Query: matte option for teen skincare not fancy just works
+  predicted: category=electronics; price=none; quality=matte; negations=fanny pack, power bank
+  correct:   category=beauty; price_min=None; price_max=None; quality=matte; negations=dyson
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate beauty from electronics for these product words.
+  top categories: electronics=0.446, accessories=0.272, sports=0.076
+29. Query: smth simple for small apartment dont care brand just not adult themes
+  predicted: category=accessories; price=none; quality=simple, easy, small, compact, competition size; negations=casper, timberland, adult themes
+  correct:   category=other; price_min=None; price_max=None; quality=simple; negations=adult themes
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from accessories for these product words.
+  top categories: accessories=0.425, other=0.228, electronics=0.147
+30. Query: gift card recs reusable cheapish no small pieces
+  predicted: category=other; price=none; quality=gift, reusable; negations=small pieces
+  correct:   category=other; price_min=None; price_max=None; quality=cheap, reusable; negations=small pieces
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: other=0.682, accessories=0.203, electronics=0.051
+31. Query: new hobby coming up need notebook under 500 dollars
+  predicted: category=electronics; price=price_min=None, price_max=500.0; quality=space saving; negations=none
+  correct:   category=other; price_min=None; price_max=500.0; quality=none; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from electronics for these product words.
+  top categories: electronics=0.222, clothing=0.203, food=0.107
+32. Query: planner for someone who has everything but hates plastic
+  predicted: category=other; price=none; quality=plus size, gift; negations=none
+  correct:   category=other; price_min=None; price_max=None; quality=none; negations=plastic
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: other=0.746, home=0.045, clothing=0.041
+33. Query: durable option for rainy day not fancy just works
+  predicted: category=electronics; price=none; quality=durable; negations=fanny pack, power bank
+  correct:   category=other; price_min=None; price_max=None; quality=durable, durable; negations=anker
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from electronics for these product words.
+  top categories: electronics=0.432, accessories=0.202, sports=0.189
+
+Weakest Category: Original Evaluation
+-------------------------------------
+Weakest category: other (66.7%)
+5 most wrong queries from that category:
+- comfortable office chair under $150 [60.0%]
+  predicted: category=home; price=price_min=None, price_max=150.0; quality=comfortable; negations=none
+  correct:   category=other; price_min=None; price_max=150.0; quality=comfortable; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from home for these product words.
+  top categories: home=0.752, other=0.103, clothing=0.055
+- lightweight travel stroller [60.0%]
+  predicted: category=accessories; price=none; quality=lightweight, light; negations=none
+  correct:   category=other; price_min=None; price_max=None; quality=lightweight; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from accessories for these product words.
+  top categories: accessories=0.781, other=0.210, footwear=0.003
+- shampoo no fragrance no sulfates [60.0%]
+  predicted: category=beauty; price=none; quality=none; negations=fragrance, sulfates
+  correct:   category=other; price_min=None; price_max=None; quality=none; negations=fragrance, sulfates
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from beauty for these product words.
+  top categories: beauty=0.842, other=0.061, accessories=0.026
+- desk lamp with usb c under $35 not too bright [60.0%]
+  predicted: category=home; price=price_min=None, price_max=35.0; quality=usb c, rechargeable, fun, vegan; negations=oxo, bright
+  correct:   category=other; price_min=None; price_max=35.0; quality=none; negations=bright
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from home for these product words.
+  top categories: home=0.379, other=0.342, electronics=0.192
+- present for 10 year old who hates screens [75.0%]
+  predicted: category=other; price=none; quality=gift; negations=none
+  correct:   category=other; price_min=None; price_max=None; quality=none; negations=screens
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: other=0.542, clothing=0.077, home=0.072
+Pattern: this category is hard because its examples share tokens and buying contexts with other categories; wrong cases are mostly confused with home (2), beauty (1), accessories (1). The average unknown-token ratio is 7.5%, so embedding coverage is also part of the failure when category-specific product words are missing.
+
+Weakest Category: Validation Set
+--------------------------------
+Weakest category: other (70.0%)
+5 most wrong queries from that category:
+- durable option for rainy day not fancy just works [35.0%]
+  predicted: category=electronics; price=none; quality=durable; negations=fanny pack, power bank
+  correct:   category=other; price_min=None; price_max=None; quality=durable, durable; negations=anker
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from electronics for these product words.
+  top categories: electronics=0.432, accessories=0.202, sports=0.189
+- smth simple for small apartment dont care brand just not adult themes [60.0%]
+  predicted: category=accessories; price=none; quality=simple, easy, small, compact, competition size; negations=casper, timberland, adult themes
+  correct:   category=other; price_min=None; price_max=None; quality=simple; negations=adult themes
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from accessories for these product words.
+  top categories: accessories=0.425, other=0.228, electronics=0.147
+- new hobby coming up need notebook under 500 dollars [60.0%]
+  predicted: category=electronics; price=price_min=None, price_max=500.0; quality=space saving; negations=none
+  correct:   category=other; price_min=None; price_max=500.0; quality=none; negations=none
+  layer failed: head
+  fix: Add hard negatives or more training examples that separate other from electronics for these product words.
+  top categories: electronics=0.222, clothing=0.203, food=0.107
+- planner for someone who has everything but hates plastic [75.0%]
+  predicted: category=other; price=none; quality=plus size, gift; negations=none
+  correct:   category=other; price_min=None; price_max=None; quality=none; negations=plastic
+  layer failed: attention
+  fix: Add marker or vocabulary coverage for the missed negated span.
+  top categories: other=0.746, home=0.045, clothing=0.041
+- gift card recs reusable cheapish no small pieces [91.2%]
+  predicted: category=other; price=none; quality=gift, reusable; negations=small pieces
+  correct:   category=other; price_min=None; price_max=None; quality=cheap, reusable; negations=small pieces
+  layer failed: head
+  fix: Train the quality head on the missing signal(s): cheap.
+  top categories: other=0.682, accessories=0.203, electronics=0.051
+Pattern: this category is hard because its examples share tokens and buying contexts with other categories; wrong cases are mostly confused with electronics (2), accessories (1). The average unknown-token ratio is 5.0%, so embedding coverage is also part of the failure when category-specific product words are missing.
+
+Honest Bottom Line
+------------------
+The saved checkpoint is not a strong trained model yet. The file contains valid weights and they load cleanly, but category and price still depend on undertrained neural components. Category improves where token priors cover product words, while long-tail qualities, exclusions, and ambiguous shopping contexts still fail.
