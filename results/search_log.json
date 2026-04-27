@@ -1,0 +1,218 @@
+[
+  {
+    "query": "best running shoe for under $80",
+    "timestamp": "2026-04-27T05:24:50.241294+00:00",
+    "phase": "liquid",
+    "psi": 0.6487806309363973,
+    "iterations": 390,
+    "top_result": "Uniqlo Fleece Pullover",
+    "time_ms": 157.71889686584473
+  },
+  {
+    "query": "something for running",
+    "timestamp": "2026-04-27T05:24:50.322898+00:00",
+    "phase": "liquid",
+    "psi": 0.47907342775023454,
+    "iterations": 170,
+    "top_result": "Sony WH-1000XM5",
+    "time_ms": 81.30073547363281
+  },
+  {
+    "query": "waterproof hiking boot without leather under $120",
+    "timestamp": "2026-04-27T05:24:50.497233+00:00",
+    "phase": "gas",
+    "psi": 0.0,
+    "iterations": 417,
+    "top_result": "Adidas Ultraboost",
+    "time_ms": 174.05343055725098
+  },
+  {
+    "query": "athletic",
+    "timestamp": "2026-04-27T05:24:50.546129+00:00",
+    "phase": "liquid",
+    "psi": 0.37623175213428095,
+    "iterations": 70,
+    "top_result": "Sony WH-1000XM5",
+    "time_ms": 48.635005950927734
+  },
+  {
+    "query": "cheap laptop good battery not subscription",
+    "timestamp": "2026-04-27T05:24:50.644225+00:00",
+    "phase": "liquid",
+    "psi": 0.5365179991790918,
+    "iterations": 182,
+    "top_result": "Sony WH-1000XM5",
+    "time_ms": 97.78690338134766
+  },
+  {
+    "query": "best running shoe for under $80",
+    "timestamp": "2026-04-27T05:26:18.195048+00:00",
+    "phase": "crystal",
+    "psi": 0.6487806309363973,
+    "iterations": 390,
+    "top_result": "Asics Gel Nimbus",
+    "time_ms": 157.91940689086914
+  },
+  {
+    "query": "something for running",
+    "timestamp": "2026-04-27T05:26:18.263429+00:00",
+    "phase": "liquid",
+    "psi": 0.4790799943166587,
+    "iterations": 127,
+    "top_result": "On Cloudrunner",
+    "time_ms": 68.06564331054688
+  },
+  {
+    "query": "waterproof hiking boot without leather under $120",
+    "timestamp": "2026-04-27T05:26:18.435296+00:00",
+    "phase": "crystal",
+    "psi": 0.0,
+    "iterations": 417,
+    "top_result": "North Face Hiking Boot",
+    "time_ms": 171.57769203186035
+  },
+  {
+    "query": "athletic",
+    "timestamp": "2026-04-27T05:26:18.486733+00:00",
+    "phase": "gas",
+    "psi": 0.37623175213428095,
+    "iterations": 70,
+    "top_result": "Patagonia Terrebonne Joggers",
+    "time_ms": 51.15962028503418
+  },
+  {
+    "query": "cheap laptop good battery not subscription",
+    "timestamp": "2026-04-27T05:26:18.582755+00:00",
+    "phase": "crystal",
+    "psi": 0.5365179991790918,
+    "iterations": 182,
+    "top_result": "Lenovo Chromebook Flex",
+    "time_ms": 95.73817253112793
+  },
+  {
+    "query": "cheap laptop good battery not subscription",
+    "timestamp": "2026-04-27T05:26:29.812837+00:00",
+    "phase": "crystal",
+    "psi": 0.5365179991790918,
+    "iterations": 182,
+    "top_result": "Lenovo Chromebook Flex",
+    "time_ms": 94.54107284545898
+  },
+  {
+    "query": "best running shoe for under $80",
+    "timestamp": "2026-04-27T05:26:49.079661+00:00",
+    "phase": "crystal",
+    "psi": 0.6487806309363973,
+    "iterations": 390,
+    "top_result": "Asics Gel Nimbus",
+    "time_ms": 163.330078125
+  },
+  {
+    "query": "waterproof hiking boot without leather under $120",
+    "timestamp": "2026-04-27T05:26:49.249685+00:00",
+    "phase": "crystal",
+    "psi": 0.0,
+    "iterations": 417,
+    "top_result": "North Face Hiking Boot",
+    "time_ms": 169.66724395751953
+  },
+  {
+    "query": "best running shoe under $80",
+    "timestamp": "2026-04-27T16:46:44.773367+00:00",
+    "phase": "crystal",
+    "psi": 0.6487967586698449,
+    "iterations": 390,
+    "top_result": "Black adidas Dropset 4 Power Trainer Training Shoes",
+    "time_ms": 191.09606742858887
+  },
+  {
+    "query": "waterproof hiking boot under $120",
+    "timestamp": "2026-04-27T16:47:02.189694+00:00",
+    "phase": "crystal",
+    "psi": 0.6487864585483163,
+    "iterations": 424,
+    "top_result": "Black reima Waterproof Low Cut Rain Boots - Ankles (Toddler/Little Kid/Big Kid)",
+    "time_ms": 206.4204216003418
+  },
+  {
+    "query": "waterproof hiking boot under $120",
+    "timestamp": "2026-04-27T16:48:19.267733+00:00",
+    "phase": "crystal",
+    "psi": 0.6487864585483163,
+    "iterations": 424,
+    "top_result": "Black reima Waterproof Low Cut Rain Boots - Ankles (Toddler/Little Kid/Big Kid)",
+    "time_ms": 208.47010612487793
+  },
+  {
+    "query": "best running shoe under $80",
+    "timestamp": "2026-04-27T17:26:57.012856+00:00",
+    "phase": "crystal",
+    "psi": 0.6487967586698449,
+    "iterations": 390,
+    "top_result": "Toy Story Lighted Sandal (Little Kid)",
+    "time_ms": 282.44709968566895
+  },
+  {
+    "query": "waterproof hiking boot under $120",
+    "timestamp": "2026-04-27T17:27:05.229600+00:00",
+    "phase": "crystal",
+    "psi": 0.6487864585483163,
+    "iterations": 424,
+    "top_result": "Rugged Bucks Waterproof Boot",
+    "time_ms": 212.85462379455566
+  },
+  {
+    "query": "waterproof hiking boot under $120",
+    "timestamp": "2026-04-27T17:28:31.249122+00:00",
+    "phase": "crystal",
+    "psi": 0.6487864585483163,
+    "iterations": 424,
+    "top_result": "Rugged Bucks Waterproof Boot",
+    "time_ms": 217.83995628356934
+  },
+  {
+    "query": "waterproof hiking boot under $120",
+    "timestamp": "2026-04-27T17:30:26.906712+00:00",
+    "phase": "crystal",
+    "psi": 0.6487864585483163,
+    "iterations": 424,
+    "top_result": "No Lace Trail Model Hiker Waterproof",
+    "time_ms": 220.0484275817871
+  },
+  {
+    "query": "best running shoe under $80",
+    "timestamp": "2026-04-27T17:30:27.189254+00:00",
+    "phase": "crystal",
+    "psi": 0.6487967586698449,
+    "iterations": 390,
+    "top_result": "Toy Story Lighted Sandal (Little Kid)",
+    "time_ms": 282.0448875427246
+  },
+  {
+    "query": "best running shoe under $80",
+    "timestamp": "2026-04-27T17:30:47.458143+00:00",
+    "phase": "crystal",
+    "psi": 0.6487967586698449,
+    "iterations": 390,
+    "top_result": "Toy Story Lighted Sandal (Little Kid)",
+    "time_ms": 279.77705001831055
+  },
+  {
+    "query": "waterproof hiking boot under $120",
+    "timestamp": "2026-04-27T17:31:20.119498+00:00",
+    "phase": "crystal",
+    "psi": 0.6487864585483163,
+    "iterations": 424,
+    "top_result": "Brown KEEN Hightrail Waterproof Hiking Boots (Toddler/Little Kid)",
+    "time_ms": 218.58787536621094
+  },
+  {
+    "query": "best running shoe under $80",
+    "timestamp": "2026-04-27T17:31:20.403518+00:00",
+    "phase": "crystal",
+    "psi": 0.6487967586698449,
+    "iterations": 390,
+    "top_result": "Green adidas Supernova Step Running Shoes (Big Kid)",
+    "time_ms": 283.4947109222412
+  }
+]
