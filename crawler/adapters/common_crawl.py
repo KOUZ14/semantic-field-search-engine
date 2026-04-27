@@ -34,12 +34,14 @@ class CommonCrawlAdapter:
         "footwear": ["running-shoes", "sneakers", "shoe", "shoes", "boots"],
         "electronics": ["laptops", "notebook-computers", "laptop", "computers"],
         "outdoor_gear": ["hiking-boots", "trail-shoes", "hiking", "boots"],
+        "clothing": ["jackets", "rain-jackets", "insulated-jackets", "pants", "shirts"],
     }
 
     CATEGORY_DOMAINS = {
         "footwear": ["*.zappos.com"],
         "electronics": ["bestbuy.com", "*.com"],
         "outdoor_gear": ["rei.com", "*.com"],
+        "clothing": ["patagonia.com", "rei.com", "thenorthface.com", "columbia.com", "*.com"],
     }
 
     def __init__(self, parser, storage):
@@ -264,6 +266,19 @@ class CommonCrawlAdapter:
                     "*.com/*/hiking-boots*",
                     "*.com/*/trail-shoes*",
                     "rei.com/category/hiking-boots*",
+                ]
+            )
+        elif category == "clothing":
+            patterns.extend(
+                [
+                    "*.com/*/jackets*",
+                    "*.com/*/rain-jackets*",
+                    "*.com/*/insulated-jackets*",
+                    "patagonia.com/shop/category/jackets*",
+                    "rei.com/c/rain-jackets*",
+                    "rei.com/c/insulated-jackets*",
+                    "thenorthface.com/*/jackets-and-vests*",
+                    "columbia.com/c/jackets*",
                 ]
             )
 
